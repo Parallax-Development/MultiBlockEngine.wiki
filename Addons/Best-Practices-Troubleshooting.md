@@ -5,11 +5,11 @@
 ### `addon.properties` template
 
 ```properties
-id=tu_addon
+id=your_addon
 version=1.0.0
-main=com.tuorg.tuaddon.TuAddon
+main=com.yourorg.youraddon.YourAddon
 api=1
-depends=
+depends=another_addon
 ```
 
 ### Addon template (skeleton)
@@ -19,10 +19,10 @@ import com.darkbladedev.engine.api.addon.AddonContext;
 import com.darkbladedev.engine.api.addon.AddonException;
 import com.darkbladedev.engine.api.addon.MultiblockAddon;
 
-public final class TuAddon implements MultiblockAddon {
+public final class YourAddon implements MultiblockAddon {
   private AddonContext ctx;
 
-  @Override public String getId() { return "tu_addon"; }
+  @Override public String getId() { return "your_addon"; }
   @Override public String getVersion() { return "1.0.0"; }
 
   @Override
