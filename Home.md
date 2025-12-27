@@ -12,19 +12,19 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
 
 ## 📚 Documentation Structure
 
-1.  [**Getting Started**](Getting-Started.md) - Installation and your first multiblock.
-2.  [**Core Concepts**](Core-Concepts.md) - Understanding Controllers, Anchors, and Instances.
+1.  [**Getting Started**](Getting-Started) - Installation and your first multiblock.
+2.  [**Core Concepts**](Core-Concepts) - Understanding Controllers, Anchors, and Instances.
 3.  **YAML Specification**:
-    *   [Controllers](YAML-Specification/Controllers.md)
-    *   [Pattern & Matchers](YAML-Specification/Pattern-&-Matchers.md)
-    *   [Variables](YAML-Specification/Variables.md)
-    *   [Events](YAML-Specification/Events.md)
-    *   [Conditions](YAML-Specification/Conditions.md)
-    *   [Actions](YAML-Specification/Actions.md)
-    *   [States](YAML-Specification/States.md)
-4.  [**Examples**](Examples.md) - Copy-paste ready templates.
-5.  [**Debugging**](Debugging.md) - Tools to inspect and fix issues.
-6.  [**FAQ / Common Mistakes**](FAQ.md)
+    *   [Controllers](Controllers)
+    *   [Pattern & Matchers](Pattern-&-Matchers)
+    *   [Variables](Variables)
+    *   [Events](Events)
+    *   [Conditions](Conditions)
+    *   [Actions](Actions)
+    *   [States](States)
+4.  [**Examples**](Examples) - Copy-paste ready templates.
+5.  [**Debugging**](Debugging) - Tools to inspect and fix issues.
+6.  [**FAQ / Common Mistakes**](FAQ)
 
 ---
 *Developed by DarkBladeDev*
