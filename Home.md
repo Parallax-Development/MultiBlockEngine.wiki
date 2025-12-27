@@ -25,7 +25,7 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
     *   [States](States)
 4.  [**Examples**](Examples) - Copy-paste ready templates.
 5.  [**Debugging**](Debugging) - Tools to inspect and fix issues.
-6.  [**Addon Development**](Addons---Home) - Complete guide for building addons (Java).
+6.  [**Addon Development**](https://github.com/DarkBladeDev/MultiBlockEngine/wiki/Addons-%E2%80%90-Home) - Complete guide for building addons (Java).
 7.  [**FAQ / Common Mistakes**](FAQ)
 
 ---
