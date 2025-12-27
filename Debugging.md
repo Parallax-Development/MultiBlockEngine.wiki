@@ -2,6 +2,38 @@
 
 When working with complex multiblock structures and YAML configurations, things can sometimes go wrong. This guide will help you diagnose and fix common issues.
 
+## Visual Debug System
+
+The MultiBlockEngine includes a built-in visualizer to help you see exactly how the plugin interprets your structure patterns in the world.
+
+### Usage
+
+```
+/mb debug <structure_id> [player]
+```
+
+*   **structure_id**: The ID of the multiblock you want to visualize (e.g., `miner_machine`).
+*   **player** (Optional): The player who will see the particles (defaults to you).
+
+**Requirement:** You must be looking at a block that will serve as the **Anchor** (Controller) position for the visualization.
+
+### What You See
+
+*   **Blue Particles**: The Anchor (Controller) position.
+*   **Green Particles**: Blocks that **MATCH** the pattern correctly.
+*   **Red Particles**: Blocks that are **MISSING** or **INCORRECT** according to the pattern.
+
+### Configuration
+
+You can customize the debug session in `config.yml`:
+```yaml
+debug:
+  renderer: PARTICLES # Currently only PARTICLES is supported
+  duration: 10 # How many seconds the visualization lasts
+```
+
+---
+
 ## Common Issues
 
 ### 1. Structure Not Forming

@@ -15,6 +15,7 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
 1.  [**Getting Started**](Getting-Started) - Installation and your first multiblock.
 2.  [**Core Concepts**](Core-Concepts) - Understanding Controllers, Anchors, and Instances.
 3.  **YAML Specification**:
+    *   [Inheritance & Templates](YAML-Specification/Inheritance.md) (**NEW**)
     *   [Controllers](Controllers)
     *   [Pattern & Matchers](Pattern-&-Matchers)
     *   [Variables](Variables)
