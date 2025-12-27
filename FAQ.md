@@ -33,4 +33,4 @@ A: Check your `y_offset` in the multiblock configuration. If it's too low, it mi
 A: Variables are stored in memory for active instances. If the server restarts, variables *should* persist if persistence is enabled in the config (feature dependency). Ensure your server shuts down cleanly.
 
 **Q: The plugin says "Invalid Action Type".**
-A: Double-check the spelling in the [Actions Reference](YAML-Specification/Actions.md). YAML is case-sensitive for keys, though usually values like `ACTIVE` are parsed leniently, keys like `type` must be exact.
+A: Double-check the spelling in the [Actions Reference](YAML-Specification/Actions). YAML is case-sensitive for keys, though usually values like `ACTIVE` are parsed leniently, keys like `type` must be exact.

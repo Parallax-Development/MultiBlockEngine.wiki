@@ -4,13 +4,13 @@ This section documents how to build addons for **MultiBlockEngine** following a 
 
 ## Navigation
 
-1. [Prerequisites](Prerequisites.md)
-2. [Project structure](Project-Structure.md)
-3. [Step-by-step implementation guide](Implementation-Guide.md)
-4. [Key features](Key-Features.md)
-5. [Testing and debugging](Testing-Debugging.md)
-6. [Packaging and distribution](Packaging-Distribution.md)
-7. [Templates, examples, and troubleshooting](Best-Practices-Troubleshooting.md)
+1. [Prerequisites](Prerequisites)
+2. [Project structure](Project-Structure)
+3. [Step-by-step implementation guide](Implementation-Guide)
+4. [Key features](Key-Features)
+5. [Testing and debugging](Testing-Debugging)
+6. [Packaging and distribution](Packaging-Distribution)
+7. [Templates, examples, and troubleshooting](Best-Practices-Troubleshooting)
 
 ## Engine contracts
 
