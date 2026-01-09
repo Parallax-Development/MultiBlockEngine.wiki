@@ -27,7 +27,7 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
 5.  [**Debugging**](Debugging) - Tools to inspect and fix issues.
 6.  [**Addon Development**](https://github.com/DarkBladeDev/MultiBlockEngine/wiki/Addons-%E2%80%90-Home) - Complete guide for building addons (Java).
 7.  [**FAQ / Common Mistakes**](FAQ)
-8. [**Core services**](Addons/Core-Services)
+8. [**Core services**](https://github.com/DarkBladeDev/MultiBlockEngine/wiki/Core-Services)
 
 ---
 *Developed by DarkBladeDev*

@@ -1,15 +1,15 @@
-# Core Services (Registro y Consumo)
+# Core Services (Registration and Consumption)
 
-Esta página documenta cómo **registrar** y **consumir** servicios del core (y servicios públicos) desde addons de MultiBlockEngine.
+This page documents how to **register** and **consume** core services (and public services) from MultiBlockEngine addons.
 
-La API de servicios está centrada en el contrato de [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java) y se apoya en el registro interno de servicios del engine ([AddonServiceRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java)) y, opcionalmente, en el gestor de servicios de Bukkit para exposición pública ([AddonManager.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonManager.java)).
+The services API is centered around the [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java) contract and relies on the engine’s internal service registry ([AddonServiceRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java)) and, optionally, on Bukkit’s services manager for public exposure ([AddonManager.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonManager.java)).
 
-## Mapa rápido
+## Quick map
 
-- **Consumir servicios del core**: `context.getService(Servicio.class)`.
-- **Registrar un servicio para que otros addons lo consuman**: `context.registerService(Servicio.class, impl)`.
-- **Exponer un servicio como Bukkit Service** (visible fuera del ecosistema MBE): `context.exposeService(Servicio.class, impl, priority)`.
-- **Regla clave**: el **tipo del servicio** (la interfaz) debe existir en `core-api` (si no, falla con `IllegalArgumentException`).
+- **Consume core services**: `context.getService(Service.class)`.
+- **Register a service for other addons to consume**: `context.registerService(Service.class, impl)`.
+- **Expose a service as a Bukkit Service** (visible outside the MBE ecosystem): `context.exposeService(Service.class, impl, priority)`.
+- **Key rule**: the **service type** (the interface) must exist in `core-api` (otherwise it fails with `IllegalArgumentException`).
 
 ```mermaid
 flowchart TD
@@ -25,46 +25,46 @@ flowchart TD
 
 ---
 
-# 1) Proceso de registro
+# 1) Registration process
 
-## 1.1 Requisitos previos y dependencias
+## 1.1 Prerequisites and dependencies
 
-### Requisito: el tipo del servicio debe vivir en `core-api`
+### Requirement: the service type must live in `core-api`
 
-MultiBlockEngine valida que `serviceType.getClassLoader()` sea el mismo classloader que `core-api`.
+MultiBlockEngine validates that `serviceType.getClassLoader()` is the same classloader as `core-api`.
 
-- Validación (registro/resolución): [AddonServiceRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L93-L117)
-- Contexto: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L1-L46)
+- Validation (register/resolve): [AddonServiceRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L93-L117)
+- Context: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L1-L46)
 
-Implicación práctica:
+Practical implication:
 
-- Puedes registrar/consumir **solo** interfaces que estén en el API del engine.
-- Si necesitas un “servicio nuevo” entre addons, esa interfaz debe añadirse al módulo `core-api` y publicarse con el engine.
+- You can register/consume **only** interfaces that are in the engine API.
+- If you need a “new service” between addons, that interface must be added to the `core-api` module and published with the engine.
 
-### Dependencias típicas del addon
+### Typical addon dependencies
 
-- `compileOnly` de Paper/Paperweight (para Bukkit/Paper API).
-- `compileOnly` del `core-api.jar` del engine (para `AddonContext`, contratos, y tipos de servicios).
+- `compileOnly` for Paper (for the Bukkit/Paper API).
+- `compileOnly` for the engine’s `core-api.jar` (for `AddonContext`, contracts, and service types).
 
-Ejemplo real (del addon MBE-Storage): [addons/MBE-Storage/build.gradle](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/addons/MBE-Storage/build.gradle)
+Real example (from the MBE-Storage addon): [MBE-Storage/build.gradle](https://github.com/DarkBladeDev/MBE-Storage/blob/main/build.gradle)
 
-## 1.2 Registrar un nuevo servicio (registro interno del engine)
+## 1.2 Register a new service (engine internal registry)
 
-Uso: cuando quieres que **otros addons** (cargados por MBE) resuelvan tu implementación con `getService`.
+Use: when you want **other addons** (loaded by MBE) to resolve your implementation via `getService`.
 
 API:
 
 - `context.registerService(Class<T> serviceType, T service)`
-  - Definición: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L14-L26)
-  - Implementación: [SimpleAddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L70-L85)
+  - Definition: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L14-L26)
+  - Implementation: [SimpleAddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L70-L85)
 
-Reglas:
+Rules:
 
-- Un `serviceType` solo puede tener **un provider**.
-- Si otro addon ya registró ese tipo, se lanza `IllegalStateException`.
-  - Implementado en: [AddonServiceRegistry.register](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L29-L52)
+- A `serviceType` can have **only one provider**.
+- If another addon already registered that type, `IllegalStateException` is thrown.
+  - Implemented in: [AddonServiceRegistry.register](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L29-L52)
 
-Ejemplo (caso común: registrar un servicio propio ya existente en core-api):
+Example (common case: registering an existing service type already defined in core-api):
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -77,7 +77,7 @@ public final class MyAddon implements MultiblockAddon {
     public void onLoad(AddonContext context) throws AddonException {
         StorageRegistry registry = context.getService(StorageRegistry.class);
         if (registry == null) {
-            context.getLogger().warn("StorageRegistry no disponible; omitido");
+            context.getLogger().warn("StorageRegistry not avaliable; skipping");
             return;
         }
 
@@ -86,28 +86,28 @@ public final class MyAddon implements MultiblockAddon {
 }
 ```
 
-Notas:
+Notes:
 
-- En este ejemplo el registro es redundante (ya existe un `StorageRegistry` del core). Se incluye para ilustrar la API.
-- El caso real suele ser registrar un **servicio que el core ya define** pero cuya implementación quieres proveer tú.
+- In this example the registration is redundant (a core `StorageRegistry` already exists). It is included to illustrate the API.
+- The real-world case is usually registering a **service that the core already defines** but whose implementation you want to provide.
 
-## 1.3 Exponer un servicio como “public service” (Bukkit Services)
+## 1.3 Expose a service as a “public service” (Bukkit Services)
 
-Uso: cuando quieres que plugins externos (no necesariamente addons) lo consuman vía `Bukkit.getServicesManager()`.
+Use: when you want external plugins (not necessarily addons) to consume it via `Bukkit.getServicesManager()`.
 
 API:
 
 - `context.exposeService(Class<T> api, T implementation, ServicePriority priority)`
-  - Definición: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L22-L31)
-  - Encolado: [SimpleAddonContext.exposeService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L82-L85)
-  - Ejecución real (al final de `onEnable` del addon): [AddonManager.enableAddons](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonManager.java#L954-L1006)
+  - Definition: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L22-L31)
+  - Queued: [SimpleAddonContext.exposeService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L82-L85)
+  - Actual execution (at the end of the addon’s `onEnable`): [AddonManager.enableAddons](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonManager.java#L954-L1006)
 
-Detalles importantes:
+Important details:
 
-- La exposición ocurre **después** de que tu `onEnable()` termina, durante el proceso de enable del engine.
-- Si falla la exposición, el addon se marca como fallido en ENABLE.
+- Exposure happens **after** your `onEnable()` finishes, during the engine enable process.
+- If exposure fails, the addon is marked as failed in ENABLE.
 
-Ejemplo:
+Example:
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -123,64 +123,64 @@ public final class MyAddon implements MultiblockAddon {
 }
 ```
 
-## 1.4 Configuraciones requeridas y opcionales
+## 1.4 Required and optional configurations
 
-Para el sistema de servicios en sí:
+For the services system itself:
 
-- No existe una configuración YAML específica requerida.
-- La disponibilidad depende del estado del provider:
-  - La resolución bloquea si el addon proveedor no está `ENABLED`.
-  - Implementado en: [AddonServiceRegistry.resolveIfEnabled](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L54-L91)
+- There is no specific required YAML configuration.
+- Availability depends on the provider state:
+  - Resolution is blocked if the provider addon is not `ENABLED`.
+  - Implemented in: [AddonServiceRegistry.resolveIfEnabled](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L54-L91)
 
 ---
 
-# 2) Consumo del servicio
+# 2) Service consumption
 
-## 2.1 Métodos disponibles
+## 2.1 Available methods
 
-### a) Resolver desde el contexto del addon
+### a) Resolve from the addon context
 
 API:
 
 - `<T> T context.getService(Class<T> serviceType)`
-  - Definición: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L18-L21)
-  - Implementación: [SimpleAddonContext.getService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L77-L80)
+  - Definition: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L18-L21)
+  - Implementation: [SimpleAddonContext.getService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/SimpleAddonContext.java#L77-L80)
 
-Retorno:
+Return:
 
-- `T` si existe y el provider está `ENABLED`.
-- `null` si no existe o está bloqueado por estado.
+- `T` if it exists and the provider is `ENABLED`.
+- `null` if it does not exist or is blocked by state.
 
-### b) Resolver servicios “públicos” desde Bukkit
+### b) Resolve “public” services from Bukkit
 
-Si un addon expone un servicio, otro plugin (o addon) puede usar `Bukkit.getServicesManager()` como cualquier servicio Bukkit.
+If an addon exposes a service, another plugin (or addon) can use `Bukkit.getServicesManager()` like any other Bukkit service.
 
-Este flujo se activa mediante [AddonContext.exposeService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L22-L31) y se implementa en el engine con [BukkitServiceBridge.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/BukkitServiceBridge.java).
+This flow is enabled via [AddonContext.exposeService](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java#L22-L31) and implemented in the engine by [BukkitServiceBridge.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/BukkitServiceBridge.java).
 
-## 2.2 Parámetros requeridos y opcionales
+## 2.2 Required and optional parameters
 
 ### getService
 
-- Requerido: `serviceType`.
-- Opcional: ninguno.
+- Required: `serviceType`.
+- Optional: none.
 
 ### exposeService
 
-- Requerido: `api` (tipo del servicio), `implementation`.
-- Opcional: `priority` (por defecto `ServicePriority.Normal`).
+- Required: `api` (service type), `implementation`.
+- Optional: `priority` (defaults to `ServicePriority.Normal`).
 
-## 2.3 Manejo de errores y excepciones
+## 2.3 Error handling and exceptions
 
-### Errores comunes
+### Common errors
 
-- `IllegalArgumentException` al registrar/consultar un tipo de servicio que no pertenece a `core-api`.
-  - Mensaje guía: [AddonServiceRegistry.validateCoreApiType](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L93-L117)
-- `IllegalStateException` al registrar un tipo ya registrado por otro provider.
-  - Lógica: [AddonServiceRegistry.register](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L29-L52)
-- `null` al consumir servicios cuyo provider aún no está `ENABLED`.
-  - Lógica: [AddonServiceRegistry.resolveIfEnabled](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L54-L91)
+- `IllegalArgumentException` when registering/resolving a service type that does not belong to `core-api`.
+  - Guidance message: [AddonServiceRegistry.validateCoreApiType](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L93-L117)
+- `IllegalStateException` when registering a type already registered by another provider.
+  - Logic: [AddonServiceRegistry.register](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L29-L52)
+- `null` when consuming services whose provider is not yet `ENABLED`.
+  - Logic: [AddonServiceRegistry.resolveIfEnabled](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonServiceRegistry.java#L54-L91)
 
-### Patrón recomendado de consumo
+### Recommended consumption pattern
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -197,30 +197,30 @@ public final class MyAddon implements MultiblockAddon {
     public void doSomething(AddonContext context) {
         I18nService i18n = context.getService(I18nService.class);
         if (i18n == null) {
-            context.getLogger().warn("I18nService no disponible");
+            context.getLogger().warn("I18nService not avaliable");
             return;
         }
 
-        // usar i18n...
+        // use i18n...
     }
 }
 ```
 
-## 2.4 Buenas prácticas y recomendaciones
+## 2.4 Best practices and recommendations
 
-- Resuelve servicios en `onEnable()` si dependen de otros addons; `onLoad()` es válido para servicios del core.
-- Trata `getService(...)` como “nullable”; evita asumir disponibilidad.
-- No registres servicios con tipos fuera de `core-api`.
-- Para persistencia: usa `PersistentStorageService` + `persistence.forAddon(context)` y crea dominios/stores por función.
-- Evita acoplarte a clases internas del engine (paquete `com.darkbladedev.engine.*` fuera de `core-api`).
+- Resolve services in `onEnable()` if they depend on other addons; `onLoad()` is valid for core services.
+- Treat `getService(...)` as nullable; avoid assuming availability.
+- Do not register services with types outside `core-api`.
+- For persistence: use `PersistentStorageService` + `persistence.forAddon(context)` and create domains/stores per function.
+- Avoid coupling to engine-internal classes (package `com.darkbladedev.engine.*` outside `core-api`).
 
 ---
 
-# 3) Servicios built-in del core
+# 3) Built-in core services
 
-Estos servicios son registrados por el plugin en el arranque (antes de cargar addons) en [MultiBlockEngine.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/MultiBlockEngine.java#L112-L139).
+These services are registered by the plugin at startup (before loading addons) in [MultiBlockEngine.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/MultiBlockEngine.java#L112-L139).
 
-## 3.1 Listado completo
+## 3.1 Complete list
 
 1. `ItemService`
 2. `ItemStackBridge`
@@ -230,26 +230,26 @@ Estos servicios son registrados por el plugin en el arranque (antes de cargar ad
 6. `I18nService`
 7. `WrenchDispatcher`
 
-## 3.2 Detalle por servicio
+## 3.2 Service details
 
 ## ItemService
 
-**Propósito**
+**Purpose**
 
-- Registro y creación de items del ecosistema MBE (definiciones + datos asociados).
+- Registration and creation of items in the MBE ecosystem (definitions + associated data).
 
 **API**
 
-- Contrato: [ItemService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/item/ItemService.java)
+- Contract: [ItemService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/item/ItemService.java)
 
-**Métodos**
+**Methods**
 
 - `ItemRegistry registry()`
-  - Retorna: registro de definiciones (`ItemDefinition`).
+  - Returns: definition registry (`ItemDefinition`).
 - `ItemFactory factory()`
-  - Retorna: factory para crear instancias (`ItemInstance`) a partir de definiciones.
+  - Returns: factory to create instances (`ItemInstance`) from definitions.
 
-**Ejemplo de uso (registrar un item del addon)**
+**Usage example (register an addon item)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -263,7 +263,7 @@ public final class MyItems {
     public static void register(AddonContext context) {
         ItemService items = context.getService(ItemService.class);
         if (items == null) {
-            context.getLogger().warn("ItemService no disponible");
+            context.getLogger().warn("ItemService not avaliable");
             return;
         }
 
@@ -277,7 +277,7 @@ public final class MyItems {
 
             @Override
             public String displayName() {
-                return "Mi Item";
+                return "My Item";
             }
 
             @Override
@@ -298,24 +298,24 @@ public final class MyItems {
 
 ## ItemStackBridge
 
-**Propósito**
+**Purpose**
 
-- Convertir entre `ItemInstance` (modelo MBE) y `ItemStack` (Bukkit) preservando el data model.
+- Convert between `ItemInstance` (MBE model) and `ItemStack` (Bukkit) while preserving the data model.
 
 **API**
 
-- Contrato: [ItemStackBridge.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/item/bridge/ItemStackBridge.java)
+- Contract: [ItemStackBridge.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/item/bridge/ItemStackBridge.java)
 
-**Métodos**
+**Methods**
 
 - `ItemStack toItemStack(ItemInstance instance)`
-  - Entrada: `ItemInstance`.
-  - Salida: `ItemStack` con PDC/data aplicado (si corresponde).
+  - Input: `ItemInstance`.
+  - Output: `ItemStack` with PDC/data applied (if applicable).
 - `ItemInstance fromItemStack(ItemStack stack)`
-  - Entrada: `ItemStack`.
-  - Salida: `ItemInstance` o `null` si no representa un item MBE.
+  - Input: `ItemStack`.
+  - Output: `ItemInstance` or `null` if it does not represent an MBE item.
 
-**Ejemplo de uso (leer datos de un item en mano)**
+**Usage example (read data from the item in hand)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -343,23 +343,23 @@ public final class ItemDebug {
 
 ## StorageRegistry
 
-**Propósito**
+**Purpose**
 
-- Registro de factories de `StorageService` por tipo (`"memory"`, etc.) y creación de instancias de storage.
+- Registration of `StorageService` factories by type (`"memory"`, etc.) and creation of storage instances.
 
 **API**
 
-- Contrato: [StorageRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/storage/StorageRegistry.java)
+- Contract: [StorageRegistry.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/storage/StorageRegistry.java)
 
-**Métodos**
+**Methods**
 
 - `void registerFactory(String type, StorageServiceFactory factory)`
-  - Entrada: `type` (string), `factory`.
+  - Input: `type` (string), `factory`.
 - `StorageService create(String type, StorageDescriptor descriptor)`
-  - Entrada: `type`, `descriptor`.
-  - Salida: una implementación de `StorageService`.
+  - Input: `type`, `descriptor`.
+  - Output: a `StorageService` implementation.
 
-**Ejemplo (registrar factory de almacenamiento del addon)**
+**Example (register addon storage factory)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -380,16 +380,16 @@ public final class MyStorage {
 
 ## PersistentStorageService
 
-**Propósito**
+**Purpose**
 
-- Persistencia duradera (WAL) con namespaces/domains/stores; base para guardar datos de addons y core.
+- Durable persistence (WAL) with namespaces/domains/stores; foundation for storing addon and core data.
 
 **API**
 
-- Contrato: [PersistentStorageService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/persistence/PersistentStorageService.java)
-- Helper por addon: [AddonStorage.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/persistence/AddonStorage.java)
+- Contract: [PersistentStorageService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/persistence/PersistentStorageService.java)
+- Addon helper: [AddonStorage.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/persistence/AddonStorage.java)
 
-**Métodos principales**
+**Main methods**
 
 - `StorageNamespace namespace(String namespace)`
 - `StorageMetrics metrics()`
@@ -397,7 +397,7 @@ public final class MyStorage {
 - `StorageFlushReport flush()` / `flushAsync()`
 - `AddonStorage forAddon(AddonContext context[, Options options])`
 
-**Ejemplo (crear un store namespaced por addon)**
+**Example (create an addon-namespaced store)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -445,15 +445,15 @@ public final class MyAddonData {
 
 ## LocaleProvider
 
-**Propósito**
+**Purpose**
 
-- Resolver `Locale` de un `CommandSender`/jugador para i18n.
+- Resolve a `Locale` for a `CommandSender`/player for i18n.
 
 **API**
 
-- Contrato: [LocaleProvider.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/i18n/LocaleProvider.java)
+- Contract: [LocaleProvider.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/i18n/LocaleProvider.java)
 
-**Métodos**
+**Methods**
 
 - `Locale localeOf(CommandSender sender)`
 - `Locale localeOf(UUID playerId)`
@@ -463,21 +463,21 @@ public final class MyAddonData {
 
 ## I18nService
 
-**Propósito**
+**Purpose**
 
-- Resolver mensajes localizados (`MessageKey`) con parámetros.
+- Resolve localized messages (`MessageKey`) with parameters.
 
 **API**
 
-- Contrato: [I18nService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/i18n/I18nService.java)
+- Contract: [I18nService.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/i18n/I18nService.java)
 
-**Métodos**
+**Methods**
 
 - `LocaleProvider localeProvider()`
 - `String tr(CommandSender sender, MessageKey key[, params...])`
 - `void reload()`
 
-**Ejemplo (mensaje al jugador)**
+**Example (message the player)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -498,21 +498,21 @@ public final class Msgs {
 
 ## WrenchDispatcher
 
-**Propósito**
+**Purpose**
 
-- Registrar y ejecutar acciones de “wrench” (interacciones estandarizadas) sobre bloques/entidades que el engine reconoce.
+- Register and execute “wrench” actions (standardized interactions) on blocks/entities the engine recognizes.
 
 **API**
 
-- Contrato: [WrenchDispatcher.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/wrench/WrenchDispatcher.java)
+- Contract: [WrenchDispatcher.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/core-api/src/main/java/com/darkbladedev/engine/api/wrench/WrenchDispatcher.java)
 
-**Métodos**
+**Methods**
 
 - `void registerAction(String key, WrenchInteractable interactable)`
-  - Requiere clave namespaced (`<namespace:key>`).
+  - Requires a namespaced key (`<namespace:key>`).
 - `WrenchResult dispatch(WrenchContext context)`
 
-**Ejemplo (registrar acción propia de wrench)**
+**Example (register a custom wrench action)**
 
 ```java
 import com.darkbladedev.engine.api.addon.AddonContext;
@@ -533,4 +533,3 @@ public final class WrenchActions {
     }
 }
 ```
-
