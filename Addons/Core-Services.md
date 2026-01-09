@@ -13,14 +13,14 @@ The services API is centered around the [AddonContext.java](https://github.com/D
 
 ```mermaid
 flowchart TD
-  A[Addon onLoad/onEnable] --> B{context.getService(X)}
-  B -->|provider ENABLED| C[X disponible]
-  B -->|provider NO ENABLED o no registrado| D[null]
-  A --> E{context.registerService(X, impl)}
-  E -->|ya registrado por otro addon| F[IllegalStateException]
-  A --> G{context.exposeService(X, impl)}
-  G -->|exposición ocurre al final de onEnable| H[Bukkit Services]
-  G -->|falla| I[Addon falla en ENABLE]
+  A[Addon onLoad/onEnable] --> B{"context.getService(X)"}
+  B -->|provider ENABLED| C[X available]
+  B -->|provider NOT ENABLED or not registered| D[null]
+  A --> E{"context.registerService(X, impl)"}
+  E -->|already registered by another addon| F[IllegalStateException]
+  A --> G{"context.exposeService(X, impl)"}
+  G -->|exposure happens at end of onEnable| H[Bukkit Services]
+  G -->|fails| I[Addon fails in ENABLE]
 ```
 
 ---
