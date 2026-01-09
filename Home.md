@@ -15,7 +15,7 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
 1.  [**Getting Started**](Getting-Started) - Installation and your first multiblock.
 2.  [**Core Concepts**](Core-Concepts) - Understanding Controllers, Anchors, and Instances.
 3.  **YAML Specification**:
-    *   [Inheritance & Templates](Inheritance) (**NEW**)
+    *   [Inheritance & Templates](Inheritance)
     *   [Controllers](Controllers)
     *   [Pattern & Matchers](Pattern-&-Matchers)
     *   [Variables](Variables)
@@ -27,6 +27,7 @@ Welcome to the official wiki for **MultiBlockEngine**, a powerful and modular Sp
 5.  [**Debugging**](Debugging) - Tools to inspect and fix issues.
 6.  [**Addon Development**](Addons/Home) - Complete guide for building addons (Java).
 7.  [**FAQ / Common Mistakes**](FAQ)
+8. [**Core services**](Addons/Core-Services)
 
 ---
 *Developed by DarkBladeDev*
