@@ -1,9 +1,11 @@
 # Step-by-step implementation guide
 
+[![](https://jitpack.io/v/Parallax-Development/MultiBlockEngine.svg)](https://jitpack.io/#Parallax-Development/MultiBlockEngine)
+
 ## 1) Initial environment setup
 
 1. Create a Java project (Gradle recommended).
-2. Copy the `MultiBlockEngine` JAR into your addon project (for example `libs/MultiBlockEngine.jar`).
+2. Add the JitPack repository and the MultiBlockEngine dependency to your `build.gradle`.
 3. Compile with Java 21.
 
 Minimal `build.gradle` example:
@@ -16,17 +18,19 @@ plugins {
 repositories {
   mavenCentral()
   maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+  maven { url = 'https://jitpack.io' }
 }
 
 dependencies {
   compileOnly "io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT"
-  compileOnly files('libs/MultiBlockEngine.jar')
+  compileOnly 'com.github.Parallax-Development:MultiBlockEngine:Tag'
 }
 
 java {
   toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
 ```
+
 
 ## 2) Create the base files
 
@@ -37,7 +41,7 @@ It must be located at `src/main/resources/addon.properties` and packaged inside 
 ```properties
 id=energy
 version=1.0.0
-main=com.tuorg.energy.EnergyAddon
+main=com.yourorg.energy.EnergyAddon
 api=1
 depends=
 ```
@@ -49,16 +53,16 @@ depends=
 
 ## 3) Implement `MultiblockAddon`
 
-Contract: [MultiblockAddon.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/api/addon/MultiblockAddon.java)
+Contract: [MultiblockAddon.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/api/src/main/java/dev/darkblade/mbe/api/addon/MultiblockAddon.java)
 
 Example (with commented code):
 
 ```java
-package com.tuorg.energy;
+package com.yourorg.energy;
 
-import com.darkbladedev.engine.api.addon.AddonContext;
-import com.darkbladedev.engine.api.addon.AddonException;
-import com.darkbladedev.engine.api.addon.MultiblockAddon;
+import dev.darkblade.mbe.api.addon.AddonContext;
+import dev.darkblade.mbe.api.addon.AddonException;
+import dev.darkblade.mbe.api.addon.MultiblockAddon;
 
 public final class EnergyAddon implements MultiblockAddon {
 

@@ -15,9 +15,9 @@ depends=another_addon
 ### Addon template (skeleton)
 
 ```java
-import com.darkbladedev.engine.api.addon.AddonContext;
-import com.darkbladedev.engine.api.addon.AddonException;
-import com.darkbladedev.engine.api.addon.MultiblockAddon;
+import dev.darkblade.mbe.api.addon.AddonContext;
+import dev.darkblade.mbe.api.addon.AddonException;
+import dev.darkblade.mbe.api.addon.MultiblockAddon;
 
 public final class YourAddon implements MultiblockAddon {
   private AddonContext ctx;
@@ -48,29 +48,23 @@ public final class YourAddon implements MultiblockAddon {
 - Register as much as possible in `onLoad` to fail early.
 - Use `AddonException` for fatal failures with clear context.
 - Keep domain logic out of the core: everything stays inside your addon.
-- Avoid uncontrolled async tasks; use `ctx.runTaskAsync` and cancel what applies.
+- Use `@InjectService` for clean dependency access.
 - Do not assume load order unless you declare `depends`.
 
 ## Common troubleshooting
 
 ### The addon does not load
 
-- Check that `addon.properties` exists inside the jar.
-- Ensure `id`, `version`, `main`, and `api`.
+- Check that `addon.properties` exists inside the JAR.
+- Ensure `id`, `version`, `main`, and `api` are correct.
 - Verify that `main` implements `MultiblockAddon`.
 
 ### "Incompatible API version"
 
-- Set `api` in `addon.properties` to `MultiBlockEngine.getApiVersion()`.
+- Set `api` in `addon.properties` to the current engine version (usually `1`).
 
 ### Namespacing errors
 
 - Actions/Conditions must start with `addonId:`.
 - Matchers: the prefix must be exactly `addonId`.
 - Code-defined multiblocks: `createMultiblock("name")` is recommended.
-
-### The addon fails when an instance is created (capabilities)
-
-- The capability factory returned null or threw an exception.
-- Avoid duplicating capabilities by class.
-- Design capabilities so they can initialize during restoration (persistence).

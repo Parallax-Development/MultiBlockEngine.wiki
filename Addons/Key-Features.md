@@ -96,7 +96,7 @@ Besides ECA, you can hook into Bukkit/Paper with listeners:
 ```java
 ctx.registerListener(new Listener() {
   @org.bukkit.event.EventHandler
-  public void onInteract(com.darkbladedev.engine.api.event.MultiblockInteractEvent e) {
+  public void onInteract(dev.darkblade.mbe.api.event.MultiblockInteractEvent e) {
     // Implement domain logic without touching the core.
   }
 });
