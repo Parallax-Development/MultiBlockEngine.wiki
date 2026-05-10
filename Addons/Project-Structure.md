@@ -25,7 +25,7 @@ my-addon/
   build.gradle
   settings.gradle
   src/main/java/
-    com/tuorg/energy/
+    com/yourorg/energy/
       EnergyAddon.java
       action/
       condition/
