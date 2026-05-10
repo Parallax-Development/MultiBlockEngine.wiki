@@ -86,3 +86,8 @@ Shows a large title on screen.
 Shows text above the hotbar.
 *   **message** (String): The text.
 *   **target** (String, optional).
+
+### `open_panel`
+Opens a dynamic UI panel defined in the panels folder.
+*   **panel** (String): The ID of the panel to open.
+

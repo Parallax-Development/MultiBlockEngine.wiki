@@ -1,20 +1,40 @@
 # Addon Development (MultiBlockEngine)
 
-This section documents how to build addons for **MultiBlockEngine** following a contract-based model: the core exposes interfaces and extension points; the addon implements domain logic (energy, machines, networks, automation, etc.) without modifying the engine.
+MultiBlockEngine (MBE) follows an **API-First** and **Contract-Based** model. The core provides the infrastructure, service discovery, and lifecycle management, while addons implement the specific domain logic (energy, wiring, crafting, etc.).
 
-## Navigation
+## 🏗️ Architectural Philosophy
 
-1. [Prerequisites](Prerequisites)
-2. [Project structure](Project-Structure)
-3. [Step-by-step implementation guide](Implementation-Guide)
-4. [Key features](Key-Features)
-5. [Testing and debugging](Testing-Debugging)
-6. [Packaging and distribution](Packaging-Distribution)
-7. [Templates, examples, and troubleshooting](Best-Practices-Troubleshooting)
+Addons should never depend on the `core` module. Instead, they interact with the engine purely through the `api` layer. This ensures:
+- **Reflection Safety**: Your addon works across multiple Minecraft versions (1.19.4 - 1.21.1+).
+- **Loose Coupling**: You can swap implementations without breaking the engine.
+- **Service-Oriented**: Use the `@InjectService` pattern to access engine features.
 
-## Engine contracts
+## 📚 Navigation
 
-- Addon interface: [MultiblockAddon.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/api/addon/MultiblockAddon.java)
-- Controlled context: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/api/addon/AddonContext.java)
-- Errors: [AddonException.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/api/addon/AddonException.java)
-- Loader/lifecycle: [AddonManager.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/src/main/java/com/darkbladedev/engine/addon/AddonManager.java)
+1. [**Prerequisites**](Prerequisites) - Build environment and dependencies.
+2. [**Project Structure**](Project-Structure) - Recommended module layout.
+3. [**Implementation Guide**](Implementation-Guide) - Creating your first `MultiblockAddon`.
+4. [**Key Features**](Key-Features) - Capabilities available to addons.
+5. [**Testing & Debugging**](Testing-Debugging) - Unit testing and in-game diagnostics.
+
+## 🔗 Core Contracts (API)
+
+- **Main Interface**: [MultiblockAddon.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/api/src/main/java/dev/darkblade/mbe/api/addon/MultiblockAddon.java)
+- **Lifecycle Context**: [AddonContext.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/api/src/main/java/dev/darkblade/mbe/api/addon/AddonContext.java)
+- **Error Handling**: [AddonException.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/api/src/main/java/dev/darkblade/mbe/api/addon/AddonException.java)
+- **Service Access**: [AddonAPI.java](https://github.com/DarkBladeDev/MultiBlockEngine/blob/main/api/src/main/java/dev/darkblade/mbe/api/addon/AddonAPI.java)
+
+## 💉 Service Injection
+
+MBE uses a custom dependency injection system. To use a service in your addon:
+
+```java
+public class MyService {
+    @InjectService
+    private EnergyService energyService;
+    
+    // ...
+}
+```
+
+Refer to the [**Service Registry**](Service-Registry) for a list of available services.
