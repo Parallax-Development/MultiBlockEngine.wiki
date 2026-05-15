@@ -1,7 +1,7 @@
 * [Home](Home)
 * [Getting Started](Getting-Started)
 * [Core Concepts](Core-Concepts)
-* [YAML Specification](YAML-Specification)
+* YAML Specification
   * [Inheritance & Templates](Inheritance)
   * [Controllers](Controllers)
   * [Pattern & Matchers](Pattern-&-Matchers)
