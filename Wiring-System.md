@@ -50,7 +50,6 @@ ports:
 
 ### Wire Cutter & Wrench
 - **Wire Cutter**: Used to manually disconnect nodes or split networks.
-- **Wrench**: Used to configure ports or rotate blocks (if supported).
 
 ## 💻 Developer API
 
