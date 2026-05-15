@@ -2,7 +2,7 @@
 
 This page provides complete, functional examples of multiblock structures to help you understand how to combine all the features of the MultiBlockEngine.
 
-## 1. The Magic Altar (Altar Mágico)
+## 1. The Magic Altar
 
 A simple structure that gives a regeneration effect to nearby players when clicked, but requires "mana" (represented by a variable) to function.
 
@@ -78,7 +78,7 @@ actions:
           amount: 1
 ```
 
-## 2. Teleporter Gate (Portal de Teletransporte)
+## 2. Teleporter Gate
 
 A structure that teleports the player when they right-click the controller, if they have permission.
 
@@ -116,7 +116,7 @@ actions:
           value: "&cYou don't have permission to use this gate."
 ```
 
-## 3. Industrial Furnace (Horno Industrial)
+## 3. Industrial Furnace
 
 A machine that changes state while "processing" items.
 
@@ -259,7 +259,7 @@ actions:
 
 ---
 
-## 2. The Magic Altar (Stand-alone)
+## 2. The Magic Altar (Standalone)
 
 ```yaml
 id: magic_altar
