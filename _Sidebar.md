@@ -1,6 +1,6 @@
 # ⚙️ MultiBlockEngine
 
-### 📖 Introducción
+### 📖 Introduction
 * [Home](Home)
 * [Getting Started](Getting-Started)
 * [Core Concepts](Core-Concepts)
@@ -8,8 +8,8 @@
 
 ---
 
-### 📝 Configuración YAML (ECA System)
-* [Anatomía de un Multiblock](Anatomy)
+### 📝 YAML Configuration (ECA System)
+* [Anatomy of a Multiblock](Anatomy)
 * [Pattern & Matchers](Pattern-&-Matchers)
 * [Variables & States](Variables)
 * [Events (Triggers)](Events)
@@ -29,12 +29,12 @@
 
 ### 🛠️ Developer Guide (Java API)
 * [Architecture Overview](Architecture-Overview)
-* [Addon Lifecycle & Discovery](Addons-‐-Home)
+* [Addon Lifecycle & Discovery](Addons-Home)
 * [Service Registry (DI)](Service-Registry)
 * [Platform Bridges](Platform-Bridges)
 
 ---
 
-### 🔬 Herramientas y Referencias
+### 🔬 Tools & References
 * [Interactive Debugging](Debugging)
 * [Examples Collection](Examples)
