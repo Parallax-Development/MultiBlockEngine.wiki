@@ -1,16 +1,18 @@
 # 🏛️ Service Registry (SOA)
 
-MultiBlockEngine is built with a **Service-Oriented Architecture (SOA)**. This means that functionality is divided into independent, decoupled services that communicate through well-defined API contracts.
+MultiBlockEngine is built entirely on a **Service-Oriented Architecture (SOA)**. This means that functionality is divided into independent, decoupled services that communicate through well-defined API contracts, managed centrally by the engine.
 
-## 💉 Dependency Injection
+---
 
-The engine provides a built-in DI system for both internal core components and external addons.
+## 💉 Dependency Injection (`@InjectService`)
 
-### Using `@InjectService`
-In any class managed by the engine (like a `MultiblockAddon` or a registered service), you can simply annotate a field to have it automatically populated:
+The engine provides a robust, built-in Dependency Injection (DI) system for both internal core components and external addons.
+
+### How to Inject Services
+In any class managed by the engine (such as your `MultiblockAddon` main class or a custom service you register), you can annotate a field to have it automatically populated at runtime:
 
 ```java
-public class MyLogic {
+public class MyMachineLogic {
     @InjectService
     private MultiblockRuntimeService runtime;
     
@@ -19,39 +21,54 @@ public class MyLogic {
 }
 ```
 
-### Manual Lookup
-If you are in a context where injection isn't possible, you can use the `AddonAPI`:
+### Manual Service Lookup
+If you find yourself in a context where field injection isn't possible (e.g., inside a transient object or an unmanaged class), you can retrieve services via the static API:
 
 ```java
 MultiblockRuntimeService service = AddonAPI.getService(MultiblockRuntimeService.class);
 ```
 
+---
+
+## 🧩 Addon Service Exposure
+
+A major evolution in MultiBlockEngine is the removal of rigid service boundaries. **Addons are no longer restricted to just consuming core services; they can register and expose their own services to the ecosystem.**
+
+### Why does this matter?
+If you create a custom `mbe-magic` addon, you can register a `ManaService`. Any other addon installed on the server can then simply use `@InjectService private ManaService mana;` to interact with your system. This creates a highly modular and interconnected ecosystem without brittle, hardcoded plugin dependencies.
+
+---
+
 ## 📋 Available Core Services
+
+These services are always guaranteed to be present as they are provided by the `core` orchestrator.
 
 | Service | Description |
 | :--- | :--- |
-| `MultiblockRuntimeService` | Manage active multiblock instances, search, and lifecycle. |
-| `AddonLifecycleService` | Manage addon registration and state. |
-| `HologramService` | Create and manage `TextDisplay` holograms above multiblocks. |
-| `PersistenceService` | Low-level access to the SQLite/MySQL database. |
-| `MetricsService` | Track performance and usage statistics. |
-| `MessageService` | i18n-aware messaging and formatting. |
+| `MultiblockRuntimeService` | Manages active multiblock instances, searches, and their runtime lifecycle. |
+| `AddonLifecycleService` | Handles addon discovery, dependency resolution, and state transitions. |
+| `PersistenceService` | Provides abstract access to the database (SQLite/MySQL) for saving state. |
+| `MessageService` | Handles i18n-aware messaging, formatting, and translation parsing. |
+| `BlueprintService` | Manages interactive preview sessions and `PacketEvents` visual rendering. |
 
 ## 🔌 Ecosystem Services (Addons)
 
-These services are provided by the official addons and might not be available if the addon is missing.
+These services are provided by official addons. They are only available if the respective addon is installed on the server.
 
 | Service | Addon | Description |
 | :--- | :--- | :--- |
-| `NetworkService` | `mbe-wiring` | Manage topologies, nodes, and graphs. |
-| `EnergyService` | `mbe-energy` | Handle power producers, consumers, and storage. |
-| `PanelViewService` | `mbe-ui` | Open and manage dynamic UI panels. |
-| `BlueprintService` | `mbe-blueprints` | Start/stop visual preview sessions. |
+| `NetworkService` | `mbe-wiring` | Manages multi-topological generic graphs and cable connections. |
+| `EnergyService` | `mbe-energy` | Handles power producers, consumers, and energy distribution. |
+| `PanelViewService` | `mbe-ui` | Manages decoupled, declarative UI panels and inventory bindings. |
+
+---
 
 ## 🛠️ Service Lifecycle
 
-Services go through several phases:
-1.  **Register**: The service is added to the registry.
-2.  **Initialize**: Dependencies are injected, but logic shouldn't start yet.
-3.  **Start**: The engine is ready, and services can start tasks/listeners.
-4.  **Stop**: Graceful shutdown and data saving.
+The `AddonLifecycleService` strictly orchestrates the lifecycle of all services (both core and addon-provided) to ensure dependencies are resolved safely. Services transition through these phases:
+
+1.  **Discovery**: The engine scans for installed addons and service classes.
+2.  **Register**: The service is instantiated and added to the `MBEServiceRegistry`.
+3.  **Initialize**: The `@InjectService` fields are populated. The service is ready, but active logic (like ticking or listening to events) shouldn't start yet.
+4.  **Start (Enable)**: The server is fully loaded. Services can now safely spawn entities, start background tasks, and process events.
+5.  **Stop (Disable)**: Triggered during server shutdown or plugin reload for graceful cleanup and persistent data saving.

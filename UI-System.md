@@ -1,13 +1,15 @@
-# 🖥️ UI System
+# 🖥️ UI System (mbe-ui)
 
-The MultiBlockEngine features a decoupled, reflection-safe UI system that allows creating dynamic menus and panels for your multiblocks with zero `InventoryView` versioning headaches across Minecraft versions.
+> [!NOTE]  
+> **Architectural Shift:** MultiBlockEngine is transitioning towards a **declarative configuration model** (e.g., configuring interfaces directly via `inventories.yml`) to reduce the dependency on heavy, hardcoded UI addons. While the `mbe-ui` addon still exists, expect a shift towards lightweight, generic inventory binding in future updates.
+
+The `mbe-ui` addon provides a decoupled, reflection-safe UI system that allows creating dynamic menus and panels for your multiblocks with zero `InventoryView` versioning headaches across Minecraft versions.
 
 ## ✨ Features
 
-- **Version Independent**: Works seamlessly from 1.19.4 to 1.21.1+.
+- **Version Independent**: Works seamlessly from 1.20 to 1.21.1+.
 - **Dynamic Bindings**: Link UI elements directly to multiblock variables or states.
-- **Async Rendering**: Keeps the main thread smooth by calculating UI states asynchronously.
-- **Template Based**: Define your UI layouts in YAML.
+- **Template Based**: Define your UI layouts entirely in YAML.
 
 ## 🧱 YAML Configuration
 
@@ -32,7 +34,7 @@ elements:
 You can use dynamic placeholders in `display_name` and `lore`:
 - `<state>`: The current `ACTIVE`/`INACTIVE` state.
 - `<variable:name>`: The value of a multiblock variable.
-- `<metadata:key>`: Any metadata attached to the instance.
+- `<metadata:key>`: Any persistent metadata attached to the instance via PDC.
 
 ## 🛠️ Opening a Panel
 
@@ -46,7 +48,7 @@ on_interact:
 
 ## 💻 Developer API
 
-To register custom bindings or handle UI events in Java:
+To register custom bindings or handle UI events in Java, you must have the `mbe-ui` addon installed and inject its service:
 
 ```java
 @InjectService
@@ -56,6 +58,3 @@ public void openCustomUI(Player player, MultiblockInstance instance) {
     uiService.openPanel(player, "my_custom_id", instance);
 }
 ```
-
-### Custom Bindings
-Addons can register custom data binders to provide even more dynamic data to the UI system.

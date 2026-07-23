@@ -1,4 +1,7 @@
-# 🔌 Wiring & Topology System
+# 🔌 Wiring & Topology System (mbe-wiring)
+
+> [!IMPORTANT]  
+> The Wiring System is **NOT** part of the MultiBlockEngine core. It is an independent addon (`mbe-wiring`) that hooks into the engine via the `MBEServiceRegistry`. You must install this addon separately if you want to use cable networks.
 
 The **Wiring System** in MultiBlockEngine is a powerful, generic graph-based framework that allows connecting different blocks and machines through physical "cables" or logic links.
 
@@ -13,7 +16,7 @@ The engine maintains these graphs in real-time, handling splits (when a cable is
 
 ### 2. Network Types
 MultiBlockEngine supports multiple isolated topologies. This prevents different systems from interfering with each other even if they share the same space:
-- `ENERGY`: For power distribution.
+- `ENERGY`: For power distribution (utilized heavily by `mbe-energy`).
 - `DATA`: For signal and logic.
 - `FLUID`: For liquid transport.
 - `ITEM`: For item logistics.
@@ -41,25 +44,15 @@ ports:
     capabilities: [emit]
 ```
 
-### Port Block References
-- `controller`: The controller block itself.
-- `[x, y, z]`: An offset relative to the controller.
-- `NORTH`, `SOUTH`, etc.: Sugar for common offsets.
-
-## 🛠️ Tooling
-
-### Wire Cutter & Wrench
-- **Wire Cutter**: Used to manually disconnect nodes or split networks.
-
 ## 💻 Developer API
 
-To interact with the wiring system in Java:
+To interact with the wiring system in Java, your addon must depend on `mbe-wiring` and inject the `NetworkService`:
 
 ```java
 @InjectService
 private NetworkService networkService;
 
-public void checkNetwork(Location loc) {
+public void checkNetwork(Location loc) { // Note: Translating Bukkit Loc to MBE Vector may be required
     Optional<NetworkNode> node = networkService.getNodeAt(loc);
     node.ifPresent(n -> {
         NetworkGraph graph = n.getGraph();
