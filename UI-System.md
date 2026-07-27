@@ -48,6 +48,9 @@ on_interact:
 
 ## 💻 Developer API
 
+> [!TIP]
+> UI services and registries (`PanelViewService`, `PanelDirectoryRegistry`, etc.) have been fully extracted to the `dev.darkblade.mbe.api.ui` package, making them first-class citizens of the platform-agnostic API.
+
 To register custom bindings or handle UI events in Java, you must have the `mbe-ui` addon installed and inject its service:
 
 ```java

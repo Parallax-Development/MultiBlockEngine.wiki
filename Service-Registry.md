@@ -68,7 +68,7 @@ These services are provided by official addons. They are only available if the r
 The `AddonLifecycleService` strictly orchestrates the lifecycle of all services (both core and addon-provided) to ensure dependencies are resolved safely. Services transition through these phases:
 
 1.  **Discovery**: The engine scans for installed addons and service classes.
-2.  **Register**: The service is instantiated and added to the `MBEServiceRegistry`.
+2.  **Register**: The service is instantiated and added to the `UnifiedServiceRegistry`.
 3.  **Initialize**: The `@InjectService` fields are populated. The service is ready, but active logic (like ticking or listening to events) shouldn't start yet.
 4.  **Start (Enable)**: The server is fully loaded. Services can now safely spawn entities, start background tasks, and process events.
 5.  **Stop (Disable)**: Triggered during server shutdown or plugin reload for graceful cleanup and persistent data saving.

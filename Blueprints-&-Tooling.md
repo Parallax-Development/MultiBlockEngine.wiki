@@ -51,6 +51,9 @@ on_interact:
 
 ## 💻 Developer API
 
+> [!TIP]
+> The Tool and Tool Mode services have been migrated to the `dev.darkblade.mbe.api.tool` package. All custom tool logic and preview sessions now strictly adhere to these API contracts.
+
 To trigger previews or handle custom tool logic:
 
 ```java

@@ -26,8 +26,8 @@ The `api` module defines pure Java contracts and domain logic. When an addon nee
 
 MBE operates on a Service-Oriented Architecture. Instead of having monolithic manager classes, functionality is divided into highly decoupled, single-purpose **Services**.
 
-### The Service Registry
-At the heart of the engine is the `MBEServiceRegistry`. Every system—whether it's the `PersistenceService`, `EnergyService`, or `BlueprintService`—must be registered here.
+### The Unified Service Registry
+At the heart of the engine is the `UnifiedServiceRegistry` (replacing the legacy `MBEServiceRegistry`). Every system—whether it's the `PersistenceService`, `EnergyService`, or `BlueprintService`—must be registered here.
 
 ### Dependency Injection (`@InjectService`)
 Services communicate with each other through a built-in Dependency Injection system. Addons and core components request services simply by annotating their fields, and the engine resolves them at runtime:
@@ -48,7 +48,9 @@ MultiBlockEngine treats **Addons** as first-class citizens. Addons are not just 
 ### Addon Discovery & Lifecycle
 The `AddonLifecycleService` manages the state of all installed addons. It handles loading, dependency resolution, and initialization.
 - **Independence**: Addons should never depend directly on the `core` module. They only interact with the `api`.
+- **Environment & Capabilities**: Addon loading is strictly validated against environment constraints (Java and Minecraft versions) and declared capabilities in their `addon.yml`.
 - **Cross-Addon Communication**: Since addons can register their own services, Addon A can inject a service provided by Addon B without needing hardcoded dependencies.
+- **Advanced Dependency Resolution**: The lifecycle orchestrator handles complex load graphs including cyclic soft dependencies using `load-before` and `load-after` directives.
 
 ---
 
