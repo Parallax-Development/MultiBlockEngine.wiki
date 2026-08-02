@@ -45,10 +45,12 @@ public class MyCustomLogic {
 
 MultiBlockEngine treats **Addons** as first-class citizens. Addons are not just secondary scripts; they are powerful modules that can define their own behaviors, states, and even expose their own services to the engine.
 
-### Addon Discovery & Lifecycle
-The `AddonLifecycleService` manages the state of all installed addons. It handles loading, dependency resolution, and initialization.
+### Addon Discovery, Lifecycle & I18n
+The `AddonLifecycleService` manages the state of all installed addons. It handles loading, dependency resolution, initialization, and localization.
 - **Independence**: Addons should never depend directly on the `core` module. They only interact with the `api`.
 - **Environment & Capabilities**: Addon loading is strictly validated against environment constraints (Java and Minecraft versions) and declared capabilities in their `addon.yml`.
+- **Addon I18n System**: Addons can bundle localization files under `lang/`. Each addon accesses its isolated `AddonI18n` instance via `AddonContext#getI18n()`, allowing seamless localized messages without core overhead.
+- **Lifecycle Integrity & Auditing**: The `AddonAuditService` prevents duplicate addon loading and records lifecycle metrics across load/enable/disable transitions.
 - **Cross-Addon Communication**: Since addons can register their own services, Addon A can inject a service provided by Addon B without needing hardcoded dependencies.
 - **Advanced Dependency Resolution**: The lifecycle orchestrator handles complex load graphs including cyclic soft dependencies using `load-before` and `load-after` directives.
 

@@ -46,6 +46,11 @@ on_interact:
     panel: "simple_furnace_panel"
 ```
 
+## 🧰 Tooling & UI Inputs
+
+- **Inventory Exporter (`mbe-ui-inventory-exporter`)**: Allows administrators to convert in-game container layouts directly into reusable YAML panel definitions.
+- **Interactive UI Inputs**: Supports modal text and numeric input bindings for multiblock parameter configuration directly within panels.
+
 ## 💻 Developer API
 
 > [!TIP]

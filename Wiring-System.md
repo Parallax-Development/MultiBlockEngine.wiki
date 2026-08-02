@@ -44,6 +44,13 @@ ports:
     capabilities: [emit]
 ```
 
+## 🔄 Multiblock Wiring Integration (`MultiblockWiringBridge`)
+
+Multiblocks automatically register their defined ports into active network graphs upon formation:
+- **Automatic Port Node Registration**: When a structure forms (`MultiblockFormEvent`), `MultiblockWiringBridge` registers all declared ports as `NetworkNode`s in the `NetworkService`.
+- **Automatic Cleanup**: On deconstruction or structure break (`MultiblockUnformEvent`), ports are safely detached and surrounding network graphs recalculate topology.
+- **Connection Evaluation**: `WireConnectionEvaluator` validates line-of-sight and distance constraints between nodes before establishing graph edges.
+
 ## 💻 Developer API
 
 To interact with the wiring system in Java, your addon must depend on `mbe-wiring` and inject the `NetworkService`:

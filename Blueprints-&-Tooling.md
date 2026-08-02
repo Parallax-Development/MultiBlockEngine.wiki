@@ -30,6 +30,17 @@ Used specifically for the [Wiring System](Wiring-System).
 - **Disconnect**: Right-click on a cable connection to break the link.
 - **Split**: Break a cable to divide a network into two.
 
+### Multimeter Tool
+The **Multimeter Tool** (`mbe:multimeter`) is used for electrical and network diagnostics.
+- **Network Inspection**: Right-click any port or cable node to inspect current energy flow, storage capacity, and node connections.
+- **Mode Switching**: Shift+Right-click to toggle between diagnostic readouts (e.g., Voltage, Throughput, Node Graph Topology).
+
+### Tool Session & Mode Framework
+Tools execute modular modes managed by `ToolSessionService` and `ToolModeExecutionService`:
+- `LinkPortsMode`: Interactively connects two network ports.
+- `DisconnectNodesMode`: Safely breaks node connections without destroying blocks.
+- `SplitNetworkMode`: Splits complex network graphs into isolated sub-networks.
+
 ## 🧱 YAML Integration
 
 You can define how a multiblock reacts to tools:

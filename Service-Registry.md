@@ -46,10 +46,12 @@ These services are always guaranteed to be present as they are provided by the `
 | Service | Description |
 | :--- | :--- |
 | `MultiblockRuntimeService` | Manages active multiblock instances, searches, and their runtime lifecycle. |
-| `AddonLifecycleService` | Handles addon discovery, dependency resolution, and state transitions. |
+| `AddonLifecycleService` | Handles addon discovery, dependency resolution, audit logs, and state transitions. |
 | `PersistenceService` | Provides abstract access to the database (SQLite/MySQL) for saving state. |
-| `MessageService` | Handles i18n-aware messaging, formatting, and translation parsing. |
+| `I18nService` | Handles i18n-aware messaging, player locale resolution, and addon translation registration. |
 | `BlueprintService` | Manages interactive preview sessions and `PacketEvents` visual rendering. |
+| `ToolSessionService` | Manages active player tool modes, interaction sessions, and tool metrics. |
+| `ToolModeExecutionService` | Executes modular tool mode actions (`LinkPortsMode`, `DisconnectNodesMode`, `SplitNetworkMode`). |
 
 ## 🔌 Ecosystem Services (Addons)
 

@@ -28,6 +28,13 @@ When producers and consumers are connected via `ENERGY` type cables (provided by
 - **Distribution**: The addon automatically distributes power from producers to consumers.
 - **Priority**: Certain machines can be given higher priority for power.
 
+## 🔍 Network Diagnostics
+
+Use the **Multimeter Tool** (`mbe:multimeter`) on any energy node or port to view real-time statistics:
+- **Stored Energy / Capacity**: Current buffer level.
+- **Net Flow Rate**: Power input vs output per tick across the connected energy graph.
+- **Producer / Consumer Breakdown**: Detailed listing of connected energy nodes.
+
 ## 🧱 YAML Integration
 
 While complex power logic is often handled by Java addons, you can define basic energy variables and reactions entirely in YAML using standard ECA rules:
